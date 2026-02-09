@@ -1,0 +1,64 @@
+#!/bin/bash
+if cmp "$1" "$2" > /dev/null
+then
+    rm "$2"
+    echo "Files are same. Second file removed."
+else
+    echo "Files are different."
+fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+clear
+cmp "$1" "$2" 2>> err
+
+if [ $? -eq 0 ]
+then
+    echo "$1 and $2 are identical and $2 is removed"
+    rm "$2"
+else
+    echo "$1 and $2 are not identical"
+    echo "content of $1 is"
+    cat "$1"
+    echo "content of $2 is"
+    cat "$2"
+fi
+
+
+
+
+
+
+
+
+
+clear
+
+if [ -f $1 ]
+then
+    echo $1 is a regular file.
+elif [ -d $1 ]
+then
+    echo $1 is a directory.
+elif [ -L $1 ]
+then
+    echo $1 is a link file.
+elif [ -c $1 ]
+then
+    echo $1 is a character device.
+elif [ -b $1 ]
+then
+    echo $1 is a block device.
+else
+    echo $1 is unrecognized.
+fi

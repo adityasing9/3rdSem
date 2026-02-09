@@ -1,0 +1,107 @@
+#!/bin/bash
+for (( i=$1; i<=$2; i++ ))
+do
+    flag=0
+    for (( j=2; j<=i/2; j++ ))
+    do
+        if [ $((i%j)) -eq 0 ]; then
+            flag=1
+            break
+        fi
+    done
+    if [ $flag -eq 0 ] && [ $i -gt 1 ]; then
+        echo $i
+    fi
+done
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+int main()
+ {
+    pid_t pid;
+    pid = fork();
+    if (pid < 0) {
+        perror("fork failed");
+        return 1;
+    } 
+    else if (pid == 0) {
+        // Child process
+        printf("Child process created. PID = %d\n", getpid());
+        printf("Child exiting...\n");
+        exit(0); // Child terminates
+    } 
+    else {
+        // Parent process
+        printf("Parent process. PID = %d\n", getpid());
+        printf("Child PID = %d\n", pid);
+        printf("Parent sleeping... Check zombie using 'ps -l'\n");
+        sleep(20); // Keep parent alive, child becomes zombie
+        printf("Parent exiting now.\n");
+    }
+    return 0;
+}
+
+
+
+
+
+avoiding zombie process
+
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main() 
+{
+    pid_t pid;
+    int status;
+    pid = fork();
+    if (pid < 0) 
+{
+        perror("fork failed");
+        return 1;
+    } 
+    else if (pid == 0) 
+{
+        // Child process
+        printf("Child process running. PID = %d\n", getpid());
+        sleep(2);
+        printf("Child exiting...\n");
+        exit(0);
+    } 
+    else 
+{
+        // Parent process
+        printf("Parent process. PID = %d\n", getpid());
+        wait(&status); // Parent waits for child
+        printf("Child has terminated. No zombie created.\n");
+    }
+    return 0;
+}
+
+
+
+
+
+
+

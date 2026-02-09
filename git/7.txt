@@ -1,0 +1,24 @@
+nano file7.txt
+git add file7.txt
+git commit -m "committing 7th file."
+
+nano file7.txt
+git add .
+git commit -m "committing 7th file. 2nd commit"
+
+nano file7.txt
+git add .
+git commit -m "committing 7th file. 3rd commit"
+
+nano file7.txt
+git add .
+git commit -m "committing 7th file. 4th commit"
+
+nano file7.txt
+git add .
+git commit -m "committing 7th file. 5th commit"
+
+git tag "v1.1"
+
+git log --oneline
+git log

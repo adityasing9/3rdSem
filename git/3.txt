@@ -1,0 +1,8 @@
+vi file3.c
+git add file3.c
+git status
+git stash save "saving file3 for feature use"
+git checkout -b new-branch
+git stash apply
+git add file3.c
+git commit -m "Committing file3.c here"

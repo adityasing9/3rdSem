@@ -1,0 +1,21 @@
+
+
+#include<stdio.h>
+#include<fcntl.h>
+#include<unistd.h>
+int main()
+{
+    int fd;
+    char buffer[80];
+    static char message[]="welcome to unix system calls\n";
+    fd = open("Myfile.txt",O_RDWR);
+    if(fd != -1)
+    {
+        printf("myfile.txt has been opened succesfully for reading and writing\n");
+        write(fd,message,sizeof(message));
+        lseek(fd,0,0);
+        read(fd,buffer,sizeof(message));
+        printf("%s has been written to myfile.txt",buffer);
+        close(fd);
+    }
+}

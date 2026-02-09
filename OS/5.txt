@@ -1,0 +1,48 @@
+#!/bin/bash
+if [ -f "$1" ]; then
+    echo "Regular file"
+elif [ -d "$1" ]; then
+    echo "Directory"
+else
+    echo "Other type"
+fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+clear
+
+if [ -f "$1" ]
+then
+    echo "$1 is a regular file"
+elif [ -d "$1" ]
+then
+    echo "$1 is a directory"
+elif [ -c "$1" ]
+then
+    echo "$1 is a character device"
+elif [ -L "$1" ]
+then
+    echo "$1 is a link file"
+elif [ -b "$1" ]
+then
+    echo "$1 is a block device"
+else
+    echo "$1 is unrecognized"
+fi
+
+
+
+

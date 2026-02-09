@@ -1,0 +1,94 @@
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    fork();
+    printf("Hello\n");
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8.Write a program to demonstrate race conditions.
+Prerequisites
+A race condition occurs when multiple processes or threads execute concurrently and the
+final output depends on the order in which the processes are scheduled by the operating
+system. In such cases, the processes “race” to access a shared resource, causing inconsistent
+or incorrect results.
+In UNIX systems, the fork() call can lead to race conditions when both parent and child
+processes attempt to print or access shared data without synchronization. The execution order
+between the two can&#39;t be predicted.​
+Algorithm
+1. Start the program.
+
+2. Create a new child process using fork().
+3. After the fork:
+
+a. The child process runs a function that prints a message character by
+character.
+b. The parent process runs the same function with a different message.
+4. Because of the lack of synchronization, both parent and child may print
+simultaneously, causing characters to interleave randomly.
+5. Run the program multiple times to observe different print orders due to the race
+condition.
+Test Case 1: Demonstrate Interleaving Output Due to Race Condition
+● Input:
+Run the program normally (no command-line arguments).
+● Operation Steps:
+1. The program creates a child process using fork().
+2. Both the parent and child processes call the charatatime() function to print
+different strings:
+■ Parent: &quot;Output from parent\n&quot;
+■ Child: &quot;Output from child\n&quot;
+3. Since there is no synchronization, both processes may print simultaneously.
+4. Run the program multiple times to observe the interleaving of characters.
+
+#include&lt;stdlib.h&gt;
+#include&lt;stdio.h&gt;
+#include&lt;unistd.h&gt;
+static void charatatime(char *);
+int main()
+{
+
+int pid;
+if((pid=fork())&lt;0)
+printf(&quot;fork error\n&quot;);
+else if(pid==0)
+charatatime(&quot;output from child\n&quot;);
+else
+charatatime(&quot;output from parent\n&quot;);
+_exit(0);
+}
+static void charatatime(char *str)
+{
+char *ptr;
+int c;
+setbuf(stdout,NULL);
+for(ptr=str;(c=*ptr++)!=0;)
+putc(c,stdout);
+}
+
+Expected Output (Sample 1):
+Output from parent
+Output from child
+Expected Output (Sample 2 — Interleaved):
+OutOuptupt u ft rfromom cphialrdent
+(Characters from both processes are mixed randomly, depending on CPU scheduling.)
+
+Purpose:
+To demonstrate a race condition where two concurrent processes access the
+same output stream (stdout) without synchronization, causing unpredictable and
+inconsistent output.

@@ -1,0 +1,218 @@
+
+EXPERIMENT 1
+Setting Up and Basic Commands
+
+
+# Step 1: Create a new directory
+mkdir exp1
+cd exp1
+
+# Step 2: Initialize a Git repository
+git init
+# Creates .git folder and starts version control
+
+# Step 3: Create a new file
+notepad file1.txt
+# (Linux: nano file1.txt or vi file1.txt)
+
+# Step 4: Check repository status
+git status
+# Shows file as untracked
+
+# Step 5: Add file to staging area
+git add file1.txt
+
+# Step 6: Verify staging
+git status
+# File appears under "Changes to be committed"
+
+# Step 7: Commit the file
+git commit -m "Initial commit"
+# Saves file permanently in repository
+
+
+
+EXPERIMENT 2
+Creating and Managing Branches
+
+
+# Step 1: Check current branch
+git branch
+# Shows *master
+
+# Step 2: Create a new branch
+git branch feature-branch
+
+# Step 3: Switch to feature-branch
+git checkout feature-branch
+
+# Step 4: Make a change in feature branch
+notepad feature.txt
+git add feature.txt
+git commit -m "Added feature file"
+
+# Step 5: Switch back to master
+git checkout master
+
+# Step 6: Merge feature-branch into master
+git merge feature-branch
+
+
+
+EXPERIMENT 3
+Stashing Changes
+
+
+# Step 1: Modify a file without committing
+notepad file1.txt
+
+# Step 2: Check status
+git status
+
+# Step 3: Stash the changes
+git stash
+# Saves changes temporarily
+
+# Step 4: Verify clean working tree
+git status
+
+# Step 5: Switch branch
+git checkout feature-branch
+
+# Step 6: Apply stashed changes
+git stash apply
+
+# Step 7: Check restored changes
+git status
+
+
+
+EXPERIMENT 4
+Collaboration and Remote Repositories (Clone)
+
+
+# Step 1: Move to parent directory
+cd ..
+
+# Step 2: Clone remote repository
+git clone https://github.com/user/repo.git
+
+# Step 3: Enter cloned repository
+cd repo
+
+# Step 4: Verify remote
+git remote -v
+
+
+
+EXPERIMENT 5
+Fetch and Rebase
+
+
+# Step 1: Check current branch
+git branch
+
+# Step 2: Fetch latest changes from remote
+git fetch origin
+
+# Step 3: Rebase local branch onto remote master
+git rebase origin/master
+
+# Step 4: Verify commit history
+git log --oneline
+
+
+
+EXPERIMENT 6
+Merge with Custom Commit Message
+
+
+# Step 1: Switch to master branch
+git checkout master
+
+# Step 2: Merge with custom message
+git merge feature-branch -m "Merged feature-branch into master"
+
+# Step 3: Verify merge
+git log --oneline
+
+
+
+EXPERIMENT 7
+Git Tags and Releases
+
+
+# Step 1: View commit history
+git log --oneline
+
+# Step 2: Create lightweight tag
+git tag v1.0
+
+# Step 3: Verify tag
+git tag
+
+
+
+EXPERIMENT 8
+Cherry-pick a Range of Commits
+
+
+# Step 1: Switch to destination branch
+git checkout master
+
+# Step 2: Cherry-pick commit range
+git cherry-pick a1b2c3..d4e5f6
+
+# Step 3: Verify commits
+git log --oneline
+
+
+
+EXPERIMENT 9
+View Details of a Specific Commit
+
+
+# Step 1: Identify commit ID
+git log --oneline
+
+# Step 2: View commit details
+git show abc123
+# Displays author, date, message, and changes
+
+
+
+EXPERIMENT 10
+Commits by Author Between Dates
+
+
+# Step 1: Run filtered log command
+git log --author="JohnDoe" --since="2023-01-01" --until="2023-12-31"
+
+# Step 2: Review listed commits
+
+
+
+EXPERIMENT 11
+Display Last Five Commits
+
+
+# Step 1: Show last five commits
+git log -5
+
+# Step 2: Verify commit messages and hashes
+
+
+
+EXPERIMENT 12
+Undo a Commit Safely
+
+
+# Step 1: Identify commit to undo
+git log --oneline
+
+# Step 2: Revert the commit
+git revert abc123
+
+# Step 3: Confirm revert commit
+git log --oneline
+

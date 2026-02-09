@@ -1,0 +1,11 @@
+vi exp6_vi.txt
+git add exp6_vi.txt
+git commit -m "Exp6-vi: initial commit"
+git branch exp6_branch_vi
+git checkout exp6_branch_vi
+vi exp6_vi.txt
+git add exp6_vi.txt
+git commit -m "Exp6-vi: updated file in branch"
+git checkout master
+git merge exp6_branch_vi
+git log --oneline

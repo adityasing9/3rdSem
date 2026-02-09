@@ -1,0 +1,7 @@
+git checkout -b exp8
+nano exp8.txt
+git add exp8.txt
+git commit -m "Added exp8 file in exp8 branch"
+git log --oneline
+git checkout main
+git cherry-pick cffb491

@@ -1,0 +1,46 @@
+#include <stdio.h>
+#include <unistd.h>
+
+int main()
+{
+    int result;
+
+    result = link("myfile.txt", "hardlink.txt");
+
+    if (result == 0)
+    {
+        printf("Hardlink created successfully\n");
+    }
+    else
+    {
+        perror("Error creating hardlink");
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+#include <stdio.h>
+#include <unistd.h>
+
+int main()
+{
+    int result;
+
+    result = symlink("myfile.txt", "softlink.txt");
+
+    if (result == 0)
+    {
+        printf("Soft link created successfully\n");
+    }
+    else
+    {
+        perror("Error creating soft link");
+    }
+
+    return 0;
+}

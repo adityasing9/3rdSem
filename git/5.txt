@@ -1,0 +1,9 @@
+nano file5.txt
+git add file5.txt
+git commit -m "Commit for 5th file."
+git remote add origin https://github.com/cypt300/exp5.git
+git fetch origin
+git rebase origin main
+git rebase origin master
+git log
+git push origin master

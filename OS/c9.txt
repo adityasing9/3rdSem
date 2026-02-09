@@ -1,0 +1,180 @@
+#include <unistd.h>
+#include <stdio.h>
+
+int main() {
+    int fd[2];
+    char msg[] = "Hello Pipe";
+
+    pipe(fd);
+    if (fork() == 0) {
+        read(fd[0], msg, sizeof(msg));
+        printf("Child received: %s\n", msg);
+    } else {
+        write(fd[1], msg, sizeof(msg));
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+9.write a program to create, writes to, and reads from a pipe. Also write a program to
+create a pipe from the parent to child and send data down the pipe.
+Prerequisites
+The pipe() system call creates two file descriptors:
+fd → read end of the pipe
+fd[11] → write end of the pipe
+The same process writes to and reads from the pipe sequentially.
+Pipes are unidirectional, hence only one direction of data flow per pipe.
+Algorithm to create, writes to, and reads from a pipe within the same process:
+1. Create a pipe using pipe(fd).
+2. If creation fails, print an error message.
+3. Write a message into the write-end fd[1].
+4. Read from the read-end fd[0].
+5. Print the message read through the pipe
+Program :
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;string.h&gt;
+int main() {
+int fd[2];
+
+char write_msg[] = &quot;Hello through the pipe!&quot;;
+char read_msg[50];
+// Create a pipe
+if (pipe(fd) == -1) {
+perror(&quot;Pipe failed&quot;);
+return 1;
+}
+// Write to pipe
+write(fd[1], write_msg, strlen(write_msg) + 1);
+// Read from pipe
+read(fd[0], read_msg, sizeof(read_msg));
+printf(&quot;Message read from pipe: %s\n&quot;, read_msg);
+return 0;
+}
+OUTPUT:
+
+Test Case 1: Verify Behavior with an Empty Message Sent through the Pipe
+· Input:
+Modify the parent process to send an empty string (&quot;&quot;) through the pipe and run the
+program.
+Operation Steps:
+1. The program creates a pipe using pipe(fd).
+2. It calls fork() to create a child process.
+3. The parent process:
+
+o Closes the read-end (fd[0]).
+o Writes an empty string (&quot;&quot;) to the write-end (fd[1]).
+o Closes the write-end after writing.
+
+4. The child process:
+
+o Closes the write-end (fd[1]).
+o Reads from the read-end (fd[0]).
+
+o Since the message is empty, the child prints a blank or “No message
+received” output.
+Expected Output:
+Parent process sending an empty message...
+
+o Child process received:
+o (No message received or blank line displayed)
+
+Purpose:
+1. To verify that the pipe mechanism handles empty or zero-length messages
+correctly, and that the child process does not crash or hang when no data is written by
+the parent.
+2.Algorithm to create a pipe from the parent to child and send data down the pipe:
+1. Create a pipe using pipe(fd).
+2. Use fork() to create a child process.
+3. In the parent process: Write a message to the write-end (fd[11]).
+4. In the child process: Read that message from the read-end (fd).
+5. Display the received message in the child process.​
+Explanation:
+The pipe enables one-way communication between parent and child. File descriptors are
+shared after fork(). The parent closes the read end; the child closes the write end. The
+message written by the parent is read by the child through the pipe.
+Program:
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+int main() {
+int fd[2];
+pid_t pid;
+char write_msg[] = &quot;Message from parent to child via pipe&quot;;
+char read_msg[100];
+// Create pipe
+
+if (pipe(fd) == -1) {
+perror(&quot;Pipe failed&quot;);
+exit(1);
+}
+pid = fork();
+if (pid &lt; 0) {
+perror(&quot;Fork failed&quot;);
+exit(1);
+}
+if (pid &gt; 0) {
+// Parent process
+close(fd[0]); // Close unused read end
+printf(&quot;Parent: Writing to pipe...\n&quot;);
+write(fd[1], write_msg, strlen(write_msg) + 1);
+close(fd[1]);
+}
+else {
+// Child process
+close(fd[1]); // Close unused write end
+read(fd[0], read_msg, sizeof(read_msg));
+printf(&quot;Child: Read from pipe: %s\n&quot;, read_msg);
+close(fd[0]);
+}
+return 0;
+}
+OUTPUT:
+
+Test Case 1: Verify Two-Way Communication Between Parent and Child Using Two
+Pipes
+● Input:
+Run the modified program that uses two pipes — one for parent → child
+communication and another for child → parent communication.
+Operation Steps:
+● Two pipes are created:
+
+○ pipe1 → for parent to child data transfer.
+○ pipe2 → for child to parent data transfer.
+● The process is forked using fork().
+● The parent process:
+○ Closes the unused ends (pipe1[0] and pipe2[1]).
+○ Writes a message such as &quot;Hello Child&quot; to the write-end of pipe1.
+○ Waits to read the response from the read-end of pipe2.
+● The child process:
+○ Closes the unused ends (pipe1[1] and pipe2[0]).
+○ Reads the message from the read-end of pipe1.
+○ Prints the received message.
+○ Sends a reply message (e.g., &quot;Hello Parent&quot;) through the write-end of
+pipe2.
+
+● Both processes print the messages they sent and received.
+Expected Output:
+Parent: Sending message to child...
+Child: Received message: Hello Child
+Child: Sending reply to parent...
+Parent: Received reply from child: Hello Parent
+Purpose:
+To verify that bidirectional communication between a parent and child process can
+be successfully implemented using two pipes, confirming that:
+● One pipe allows parent → child data transfer.
+● The other pipe allows child → parent data transfer.
+This test demonstrates full-duplex inter-process communication (IPC) using UNIX
+pipes.

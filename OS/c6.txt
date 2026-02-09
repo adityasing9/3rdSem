@@ -1,0 +1,69 @@
+#include <unistd.h>
+#include <stdio.h>
+
+int main() {
+    if (fork() > 0)
+        exit(0);
+    sleep(5);
+    printf("Orphan process\n");
+}
+
+
+
+
+
+
+
+
+
+
+
+9th program
+
+
+
+
+6.Write a C program to create an Orphan Process
+Algorithm to Create an Orphan Process
+1.Start
+2.Call fork() to create a child process.
+3.Check the return value of fork():
+oIf < 0 → fork failed → print error and exit.
+oIf == 0 → child process:
+▪Print its PID and parent PID.
+▪Sleep for some time (e.g., 5–10 seconds) to allow parent to terminate.
+▪Print its parent PID again after parent exits (it should be 1, the init process).
+oIf > 0 → parent process:
+▪Print parent PID.
+▪Exit immediately, making the child process an orphan.
+4.Stop
+
+
+Program:
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+int main() {
+    pid_t pid;
+    pid = fork();
+    if (pid < 0) 
+{
+        perror("fork failed");
+        return 1;
+    } 
+    else if (pid == 0) 
+{
+        // Child process
+        printf("Child process started. PID = %d, Parent PID = %d\n", getpid(), getppid());
+        sleep(5); // Give time for parent to terminate
+        printf("Child process running after parent exit. New Parent PID = %d\n", getppid());
+    } 
+    else 
+    {
+        // Parent process
+        printf("Parent process. PID = %d\n", getpid());
+        printf("Parent exiting immediately to create orphan child.\n");
+        exit(0); // Parent exits immediately
+    }
+    return 0;
+}

@@ -1,0 +1,25 @@
+vi exp11.txt
+git add exp11.txt
+git commit -m "Exp11: first update"
+
+vi exp11.txt
+git add exp11.txt
+git commit -m "Exp11: second update"
+
+vi exp11.txt
+git add exp11.txt
+git commit -m "Exp11: third update"
+
+vi exp11.txt
+git add exp11.txt
+git commit -m "Exp11: fourth update"
+
+vi exp11.txt
+git add exp11.txt
+git commit -m "Exp11: fifth update"
+
+vi exp11.txt
+git add exp11.txt
+git commit -m "Exp11: sixth update"
+
+git log -n 5

@@ -1,0 +1,9 @@
+git init
+vi exp4.tct
+git add exp4.tct
+git commit -m "committing exp4 here."
+
+git clone https://github.com/cypt300/EXP4.git
+
+ls
+git log

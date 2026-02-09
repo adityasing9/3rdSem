@@ -1,0 +1,15 @@
+vi exp12_vi.txt
+git add exp12_vi.txt
+git commit -m "Exp12-vi: first update"
+
+vi exp12_vi.txt
+git add exp12_vi.txt
+git commit -m "Exp12-vi: second update"
+
+vi exp12_vi.txt
+git add exp12_vi.txt
+git commit -m "Exp12-vi: third update"
+
+git log --oneline
+git revert c4dacf6
+git log --oneline

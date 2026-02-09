@@ -1,0 +1,78 @@
+#include <fcntl.h>
+#include <unistd.h>
+
+int main(int argc, char *argv[]) {
+    char c;
+    int fd = open(argv[1], O_RDONLY);
+
+    while (lseek(fd, 99, SEEK_CUR) != -1) {
+        if (read(fd, &c, 1) == 0)
+            break;
+        write(1, &c, 1);
+    }
+    close(fd);
+}
+
+
+
+
+
+
+
+
+
+
+7th program
+
+
+
+3. Write a C program that reads every 100th byte from the file, where the file name is given as command line argument.
+
+Algorithm: Read every 100th byte from a file
+1.Start
+2.Accept the filename as a command-line argument.
+3.Open the file in read mode ("r").
+4.If the file cannot be opened, display an error and exit.
+5.Initialize a counter pos = 0.
+6.Use a loop to:
+oMove the file pointer to the posth byte using fseek(file, pos, SEEK_SET).
+oRead one byte using fgetc(file).
+oIf end-of-file is reached, break the loop.
+oPrint the byte (as a character).
+oIncrement pos by 100 (pos += 100).
+7.Close the file.
+8.Stop
+
+#include <stdio.h>
+#include <stdlib.h>
+int main(int argc, char *argv[]) {
+    FILE *fp;
+    int ch;
+    long pos = 0;
+
+    if (argc != 2) {
+        printf("Usage: %s <filename>\n", argv[0]);s
+        return 1;
+    }
+    fp = fopen(argv[1], "r");
+    if (fp == NULL) {
+        perror("Error opening file");
+        return 1;
+    }
+    printf("Every 100th byte from the file '%s':\n", argv[1]);
+    while (1) 
+{
+        if (fseek(fp, pos, SEEK_SET) != 0) // move file pointer
+            break;
+
+        ch = fgetc(fp); // read one byte
+        if (ch == EOF)
+            break;
+
+        printf("Byte %ld: %c\n", pos, ch);
+        pos += 100; // move to next 100th byte
+    }
+
+    fclose(fp);
+    return 0;
+}

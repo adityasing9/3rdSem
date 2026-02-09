@@ -1,0 +1,6 @@
+vi exp9.txt
+git add .
+git commit -m "Added exp9 file"
+git log --oneline
+git show 3933475
+git log -n 1 (commit id of head)

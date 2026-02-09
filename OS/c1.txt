@@ -1,0 +1,89 @@
+#include <unistd.h>
+
+int main() {
+    link("a.txt", "b.txt");   // ln
+    rename("a.txt", "c.txt"); // mv
+    unlink("b.txt");          // rm
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+1.Write a C program to implement UNIX ln, mv, rm commands using APIs.
+1. Implementing ln (Create Hard Link)
+Algorithm:
+1.Start.
+2.Accept two filenames — source file (oldpath) and link name (newpath).
+3.Call the system call link(oldpath, newpath).
+4.If the call returns 0 → success, else print an error using perror().
+5.Stop.
+  Program:
+#include <stdio.h>
+#include <unistd.h>
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        printf("Usage: %s <existing_file> <new_link>\n", argv[0]);
+        return 1;
+    }
+    if (link(argv[1], argv[2]) == 0)
+        printf("Hard link created successfully.\n");
+    else
+        perror("Error creating hard link");
+    return 0;
+}
+2. Implementing mv (Move / Rename File)
+Algorithm:
+1.Start.
+2.Accept two filenames — source (oldpath) and destination (newpath).
+3.Call the system call rename(oldpath, newpath).
+4.If it returns 0 → print success, else show error using perror().
+5.Stop
+Program:
+#include <stdio.h>
+#include <unistd.h>
+
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        printf("Usage: %s <source_file> <destination_file>\n", argv[0]);
+        return 1;
+    }
+
+    if (rename(argv[1], argv[2]) == 0)
+        printf("File moved/renamed successfully.\n");
+    else
+        perror("Error moving/renaming file");
+            return 0;
+     }
+
+
+3. Implementing rm (Remove File)
+Algorithm:
+1.Start.
+2.Accept a filename to remove.
+3.Call the system call unlink(filename).
+4.If it returns 0 → success message, else show error using perror().
+5.Stop.
+Program:
+#include <stdio.h>
+#include <unistd.h>
+         int main(int argc, char *argv[]) 
+        {
+    if (argc != 2) {
+        printf("Usage: %s <file_to_remove>\n", argv[0]);
+        return 1;
+    }
+    if (unlink(argv[1]) == 0)
+        printf("File removed successfully.\n");
+    else
+        perror("Error removing file");
+    return 0;
+    }

@@ -1,0 +1,4 @@
+git init
+notepad file1.c
+git add file1.c
+git commit -m "Committing file1.c"

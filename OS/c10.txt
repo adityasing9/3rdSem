@@ -1,0 +1,124 @@
+#include <semaphore.h>
+#include <stdio.h>
+
+int main() {
+    sem_t sem;
+    sem_init(&sem, 0, 1);
+    sem_wait(&sem);
+    printf("Critical section\n");
+    sem_post(&sem);
+}
+
+
+
+
+#include <semaphore.h>
+#include <stdio.h>
+
+int main() {
+    sem_t sem;
+    sem_init(&sem, 0, 3);
+    sem_wait(&sem);
+    printf("Access granted\n");
+    sem_post(&sem);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10.Write a program to create a semaphore and initialize value to the semaphore.
+a. create a binary semaphore
+b. create a counting semaphore
+Prerequisites:
+· Binary semaphore: It can have values 0 or 1. It is often used as a mutex. It works like
+a lock (can be locked or unlocked).
+
+· Counting semaphore: It can have a value greater than 1. It is used to control access to
+a resource with multiple instances. Initialized with a user-defined value (e.g., 3 in this
+example), representing the number of available resources
+· sem_init(sem_t *sem, int pshared, unsigned int value): Initializes the semaphore.
+pshared is 0 for intra-process use.
+Algorithm:
+Step-by-Step Algorithm
+1. Start the program.
+2. Include the required header files:
+○ stdio.h, stdlib.h, and semaphore.h.
+3. Declare two semaphore variables — one for a binary semaphore and another for a
+counting semaphore.
+4. Define a function create_binary_semaphore(sem_t *sem) that:
+○ Calls sem_init(sem, 0, 1) to initialize the binary semaphore with value 1.
+○ If initialization fails, display an error message and exit.
+○ If successful, print a confirmation message.
+5. Define another function create_counting_semaphore(sem_t *sem, unsigned int
+value) that:
+○ Calls sem_init(sem, 0, value) to initialize the counting semaphore with the
+given initial value.
+○ If initialization fails, display an error message and exit.
+○ If successful, print a confirmation message.
+6. In the main() function:
+○ Declare sem_t variables for both binary and counting semaphores.
+○ Call create_binary_semaphore() to initialize the binary semaphore.
+○ Call create_counting_semaphore() with a user-defined initial value (e.g., 3).
+7. Display success messages for both semaphore initializations.
+8. Stop the program.
+#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+#include&lt;semaphore.h&gt;
+void create_binary_semaphore(sem_t *sem)
+{
+if (sem_init(sem, 0, 1) != 0)
+{
+perror(&quot;Failed to initialize binary semaphore&quot;);
+exit(EXIT_FAILURE);
+}
+
+printf(&quot;Binary semaphore initialized with value 1 (locked/unlocked state).\n&quot;);
+}
+void create_counting_semaphore (sem_t *sem, unsigned int value)
+{
+
+if (sem_init(sem, 0, value) != 0)
+{
+perror(&quot;Failed to initialize counting semaphore&quot;);
+exit(EXIT_FAILURE);
+}
+printf(&quot;Counting semaphore initialized with value %u.\n&quot;, value);
+
+}
+int main()
+{
+sem_t binary_semaphore;
+sem_t counting_semaphore; // Create and initialize a binary semaphore
+create_binary_semaphore(&amp;binary_semaphore);
+// Create and initialize a counting semaphore with an initial value of 3
+create_counting_semaphore(&amp;counting_semaphore, 3);
+return 0;
+}
+
+Test Case 1: Multiple Counting Semaphores
+● Input:
+Create multiple counting semaphores with different initial values (e.g., 2, 4, 6).
+● Operation:
+Each semaphore is initialized with its respective value.
+● Expected Output:
+
+Binary semaphore initialized with value 1 (locked/unlocked state).
+Counting semaphore initialized with value 2.
+Counting semaphore initialized with value 4.
+Counting semaphore initialized with value 6.
+● Purpose:
+To verify that multiple semaphores can be created and initialized independently
+without conflict.

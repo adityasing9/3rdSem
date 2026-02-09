@@ -1,0 +1,104 @@
+#include <stdio.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main() {
+    int status;
+    if (fork() == 0)
+        exit(5);
+    wait(&status);
+    printf("Exit code: %d\n", WEXITSTATUS(status));
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7. Write a C program to demonstrate a parent process that uses wait() system call to catch the
+child’s exit code.
+Prerequisites
+The fork() system call is used to create a child process.
+The wait() system call makes the parent suspend execution until one of its child processes
+terminates.
+Once the child finishes, wait() returns the PID of the terminated child and stores its exit
+status in an integer variable passed by reference.
+This exit code can be examined using macros:
+WIFEXITED(status) – true if the child exited normally.
+WEXITSTATUS(status) – returns the child’s exit code.
+Algorithm
+1. Start the program.
+2. Call fork() to create a child process.
+3. If fork() returns 0, execution is in the child process:
+
+a. Print the child’s PID.
+b. Use exit(code) to terminate with an explicit exit status (for example,
+exit(5)).
+
+4. If fork() returns a positive value, execution is in the parent:
+a. Call wait(&amp;status) to wait for the child to terminate.
+b. When wait() returns, extract the exit code using:
+if (WIFEXITED(status))
+
+printf(&quot;Exit code: %d&quot;, WEXITSTATUS(status));
+5. Display both process IDs and the child’s exit code.
+6. Stop the program
+Test Case 1: Multiple Children (Parent Waits for Each)
+
+● Input:
+Modify the program to call fork() twice to create two children.
+● Operation Steps:
+1. Both children print their PIDs and exit with different codes (e.g., 3 and 7).
+2. Parent waits twice (once for each child) and displays their exit codes.
+● Expected Output:
+Child 1 process running. PID = 5501
+Child 2 process running. PID = 5502
+Parent waiting for children...
+Child with PID 5501 exited normally with exit code: 3
+Child with PID 5502 exited normally with exit code: 7
+Purpose:
+To confirm that the parent can correctly handle and collect exit codes from multiple
+children using wait().
+Program:
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/wait.h&gt;
+#include &lt;unistd.h&gt;
+int main() {
+pid_t pid;
+int status;
+pid = fork();
+if (pid &lt; 0) {
+perror(&quot;Fork failed&quot;);
+exit(1);
+}
+else if (pid == 0) {
+// Child process
+printf(&quot;Child: My PID is %d\n&quot;, getpid());
+printf(&quot;Child: Exiting with code 5\n&quot;);
+exit(5); // Child exits with code 5
+}
+else {
+// Parent process
+printf(&quot;Parent: Waiting for child to finish...\n&quot;);
+wait(&amp;status);
+if (WIFEXITED(status)) {
+printf(&quot;Parent: Child terminated normally.\n&quot;);
+
+printf(&quot;Parent: Child&#39;s exit code = %d\n&quot;, WEXITSTATUS(status));
+} else if (WIFSIGNALED(status)) {
+printf(&quot;Parent: Child terminated by signal %d\n&quot;, WTERMSIG(status));
+}
+printf(&quot;Parent: My PID is %d, Child PID = %d\n&quot;, getpid(), pid);
+}
+return 0;
+}

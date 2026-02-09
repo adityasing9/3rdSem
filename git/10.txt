@@ -1,0 +1,4 @@
+vi exp10.txt
+git add exp10.txt
+git commit --author="JohnDoe <johndoe@gmail.com>" -m "Added exp10 file with custom author"
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31"

@@ -1,0 +1,75 @@
+#!/bin/bash
+p1=$(stat -c %A "$1")
+p2=$(stat -c %A "$2")
+
+if [ "$p1" = "$p2" ]; then
+    echo "Common permission: $p1"
+else
+    echo "$1 : $p1"
+    echo "$2 : $p2"
+fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/bin/sh
+
+# Check for exactly two arguments
+if [ $# -ne 2 ]
+then
+    echo "Usage: $0 file1 file2"
+    exit 1
+fi
+
+# Check if files exist
+if [ ! -e "$1" ] || [ ! -e "$2" ]
+then
+    echo "One or both files do not exist"
+    exit 1
+fi
+
+# Extract permissions
+p1=`ls -l "$1" | cut -c 2-10`
+p2=`ls -l "$2" | cut -c 2-10`
+
+# Compare permissions
+if [ "$p1" = "$p2" ]
+then
+    echo "File permissions of $1 and $2 are identical."
+    echo "Common permissions: $p1"
+else
+    echo "File permissions of $1 and $2 are not identical."
+    echo "$1 permissions are: $p1"
+    echo "$2 permissions are: $p2"
+fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$ ./perm.sh file1.txt file2.txt
+File permissions of file1.txt and file2.txt are identical.
+Common permissions: rw-r--r--

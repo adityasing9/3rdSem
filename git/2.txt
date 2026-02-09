@@ -1,0 +1,7 @@
+git branch feature-Branch
+git checkout feature-Branch
+git add exp2.txt
+git commit -m "Added exp2 file in feature branch"
+git checkout master
+git merge feature-Branch
+git log --oneline

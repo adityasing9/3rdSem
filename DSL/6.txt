@@ -1,0 +1,535 @@
+6
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node{
+    char usn[10], name[10], branch[10], ph[12];
+    int sem;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+/* Insert at Front */
+void insertFront(){
+    struct node *n = malloc(sizeof(struct node));
+
+    printf("Enter USN Name Branch Sem Phone:\n");
+    scanf("%s %s %s %d %s",
+          n->usn, n->name, n->branch, &n->sem, n->ph);
+
+    n->next = head;
+    head = n;
+
+    printf("Inserted at Front\n");
+}
+
+/* Insert at End */
+void insertEnd(){
+    struct node *n = malloc(sizeof(struct node)), *t;
+
+    printf("Enter USN Name Branch Sem Phone:\n");
+    scanf("%s %s %s %d %s",
+          n->usn, n->name, n->branch, &n->sem, n->ph);
+
+    n->next = NULL;
+
+    if(head == NULL){
+        head = n;
+        printf("Inserted as First Node\n");
+        return;
+    }
+
+    t = head;
+    while(t->next)
+        t = t->next;
+
+    t->next = n;
+    printf("Inserted at End\n");
+}
+
+/* Delete Front */
+void deleteFront(){
+    struct node *t;
+
+    if(head == NULL){
+        printf("List Empty\n");
+        return;
+    }
+
+    t = head;
+    head = head->next;
+    printf("Deleted: %s\n", t->usn);
+    free(t);
+}
+
+/* Delete End */
+void deleteEnd(){
+    struct node *t = head, *p;
+
+    if(head == NULL){
+        printf("List Empty\n");
+        return;
+    }
+
+    if(head->next == NULL){
+        printf("Deleted: %s\n", head->usn);
+        free(head);
+        head = NULL;
+        return;
+    }
+
+    while(t->next){
+        p = t;
+        t = t->next;
+    }
+
+    p->next = NULL;
+    printf("Deleted: %s\n", t->usn);
+    free(t);
+}
+
+/* Display & Count */
+void display(){
+    struct node *t = head;
+    int c = 0;
+
+    if(head == NULL){
+        printf("List Empty\n");
+        return;
+    }
+
+    printf("\nUSN  Name  Branch  Sem  Phone\n");
+    while(t){
+        printf("%s %s %s %d %s\n",
+               t->usn, t->name, t->branch, t->sem, t->ph);
+        c++;
+        t = t->next;
+    }
+    printf("Total Students = %d\n", c);
+}
+
+/* Main Menu */
+int main(){
+    int ch, n, i;
+
+    while(1){
+        printf("\n--- MENU ---\n");
+        printf("1.Create\n2.Display\n3.Insert End\n4.Delete End\n");
+        printf("5.Push (Front)\n6.Pop (Front)\n7.Exit\n");
+        printf("Enter Choice: ");
+        scanf("%d",&ch);
+
+        switch(ch){
+        case 1:
+            printf("How many students? ");
+            scanf("%d",&n);
+            for(i=0;i<n;i++)
+                insertFront();
+            break;
+
+        case 2:
+            display();
+            break;
+
+        case 3:
+            insertEnd();
+            break;
+
+        case 4:
+            deleteEnd();
+            break;
+
+        case 5:
+            insertFront();
+            break;
+
+        case 6:
+            deleteFront();
+            break;
+
+        case 7:
+            exit(0);
+
+        default:
+            printf("Invalid Choice\n");
+        }
+    }
+}
+
+
+7.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node{
+    char ssn[15], name[20], dept[20], desig[20], ph[15];
+    int sal;
+    struct node *prev, *next;
+};
+
+struct node *head = NULL;
+
+/* Insert at End (CREATE) */
+void insertEnd(){
+    struct node *n = malloc(sizeof(struct node)), *t;
+
+    printf("Enter SSN Name Dept Designation Salary Phone:\n");
+    scanf("%s %s %s %s %d %s",
+          n->ssn, n->name, n->dept, n->desig, &n->sal, n->ph);
+
+    n->next = NULL;
+    n->prev = NULL;
+
+    if(head == NULL){
+        head = n;
+        return;
+    }
+
+    t = head;
+    while(t->next)
+        t = t->next;
+
+    t->next = n;
+    n->prev = t;
+}
+
+/* Insert at Front */
+void insertFront(){
+    struct node *n = malloc(sizeof(struct node));
+
+    printf("Enter SSN Name Dept Designation Salary Phone:\n");
+    scanf("%s %s %s %s %d %s",
+          n->ssn, n->name, n->dept, n->desig, &n->sal, n->ph);
+
+    n->prev = NULL;
+    n->next = head;
+
+    if(head != NULL)
+        head->prev = n;
+
+    head = n;
+}
+
+/* Delete End */
+void deleteEnd(){
+    struct node *t;
+
+    if(head == NULL){
+        printf("List Empty\n");
+        return;
+    }
+
+    t = head;
+    while(t->next)
+        t = t->next;
+
+    if(t->prev)
+        t->prev->next = NULL;
+    else
+        head = NULL;
+
+    printf("Deleted: %s\n", t->ssn);
+    free(t);
+}
+
+/* Delete Front */
+void deleteFront(){
+    struct node *t;
+
+    if(head == NULL){
+        printf("List Empty\n");
+        return;
+    }
+
+    t = head;
+    head = head->next;
+
+    if(head != NULL)
+        head->prev = NULL;
+
+    printf("Deleted: %s\n", t->ssn);
+    free(t);
+}
+
+/* Display & Count */
+void display(){
+    struct node *t = head;
+    int c = 0;
+
+    if(head == NULL){
+        printf("List Empty\n");
+        return;
+    }
+
+    printf("\nSSN Name Dept Desig Sal Phone\n");
+    while(t){
+        printf("%s %s %s %s %d %s\n",
+               t->ssn, t->name, t->dept, t->desig, t->sal, t->ph);
+        c++;
+        t = t->next;
+    }
+    printf("Count = %d\n", c);
+}
+
+/* Main Menu */
+int main(){
+    int ch, n, i;
+
+    while(1){
+        printf("\n--- MENU ---\n");
+        printf("1.Create (End Insert)\n");
+        printf("2.Display & Count\n");
+        printf("3.Insert End\n");
+        printf("4.Delete End\n");
+        printf("5.Insert Front\n");
+        printf("6.Delete Front\n");
+        printf("7.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d",&ch);
+
+        switch(ch){
+        case 1:
+            printf("Enter number of employees: ");
+            scanf("%d",&n);
+            for(i=0;i<n;i++)
+                insertEnd();
+            break;
+
+        case 2:
+            display();
+            break;
+
+        case 3:
+            insertEnd();      /* DEQUEUE Insert Rear */
+            break;
+
+        case 4:
+            deleteEnd();      /* DEQUEUE Delete Rear */
+            break;
+
+        case 5:
+            insertFront();    /* DEQUEUE Insert Front */
+            break;
+
+        case 6:
+            deleteFront();    /* DEQUEUE Delete Front */
+            break;
+
+        case 7:
+            exit(0);
+        }
+    }
+}
+
+
+
+8.
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node{
+    int data;
+    struct node *left, *right;
+};
+
+/* Insert */
+struct node* insert(struct node* root, int x){
+    if(root == NULL){
+        struct node* n = (struct node*)malloc(sizeof(struct node));
+        n->data = x;
+        n->left = n->right = NULL;
+        return n;
+    }
+
+    if(x < root->data)
+        root->left = insert(root->left, x);
+    else
+        root->right = insert(root->right, x);
+
+    return root;
+}
+
+/* Inorder */
+void inorder(struct node* root){
+    if(root != NULL){
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+/* Preorder */
+void preorder(struct node* root){
+    if(root != NULL){
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+/* Postorder */
+void postorder(struct node* root){
+    if(root != NULL){
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
+/* Search */
+void search(struct node* root, int key){
+    if(root == NULL){
+        printf("Key NOT Found\n");
+        return;
+    }
+
+    if(root->data == key){
+        printf("Key Found\n");
+        return;
+    }
+
+    if(key < root->data)
+        search(root->left, key);
+    else
+        search(root->right, key);
+}
+
+/* Main Menu */
+int main(){
+    struct node* root = NULL;
+    int ch, key, i;
+    int a[] = {6,9,5,2,8,15,24,14,7,8,5,2};
+
+    while(1){
+        printf("\n1.Create BST\n2.Inorder\n3.Preorder\n4.Postorder\n5.Search\n6.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d",&ch);
+
+        switch(ch){
+        case 1:
+            root = NULL;
+            for(i=0;i<12;i++)
+                root = insert(root, a[i]);
+            printf("BST Created\n");
+            break;
+
+        case 2:
+            inorder(root);
+            printf("\n");
+            break;
+
+        case 3:
+            preorder(root);
+            printf("\n");
+            break;
+
+        case 4:
+            postorder(root);
+            printf("\n");
+            break;
+
+        case 5:
+            printf("Enter key: ");
+            scanf("%d",&key);
+            search(root, key);
+            break;
+
+        case 6:
+            exit(0);
+        }
+    }
+}
+
+
+9.
+#include <stdio.h>
+int n;                    
+int a[10][10];            
+int visited[10];        
+
+
+void dfs(int v)
+{
+    int i;
+
+    visited[v] = 1;       
+    printf("%d ", v);    
+
+    
+    for (i = 0; i < n; i++)
+    {
+        if (a[v][i] == 1 && !visited[i])
+        {
+            dfs(i);       
+        }
+    }
+}
+
+int main()
+{
+    int i, j, start;
+
+    
+    printf("Enter number of cities: ");
+    scanf("%d", &n);
+
+    
+    printf("Enter adjacency matrix:\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+
+    
+    printf("Enter starting city: ");
+    scanf("%d", &start);
+
+    
+    printf("Reachable cities: ");
+    dfs(start);
+
+    return 0;
+}
+
+
+10.
+#include <stdio.h>
+
+int main()
+{
+    int ht[100], m, n, key, i, index;
+
+    printf("Enter number of memory locations (m): ");
+    scanf("%d", &m);
+
+    // Initialize hash table
+    for (i = 0; i < m; i++)
+        ht[i] = -1;
+
+    printf("Enter number of employee records (n): ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter 4-digit employee key: ");
+        scanf("%d", &key);
+
+        index = key % m;              // H(K) = K mod m
+
+        // Linear probing for collision
+        while (ht[index] != -1)
+            index = (index + 1) % m;
+
+        ht[index] = key;
+    }
+
+    printf("\nAddress (L)  -->  Key (K)\n");
+    for (i = 0; i < m; i++)
+        printf("%02d          -->  %d\n", i, ht[i]);
+
+    return 0;
+}
+
+
+
